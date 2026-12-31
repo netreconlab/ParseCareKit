@@ -147,8 +147,7 @@ Pull request titles follow
   TODO: should the query key be corrected?
 - `ParseRemote.chooseConflictResolution` says "Last write wins", but its comparator picks the earliest `createdDate`.
   TODO: which behavior is intended?
-- `PCKOutcome.fetchLocalDataAndSave` puts the whole outcome into an error message when a task UUID or occurrence index is missing.
-- `PCKUtility.configureParse` calls `fatalError` if the plist is missing or incomplete. The message for missing keys prints the plist contents, which can include the client key.
+- Error messages and `fatalError` text must not include CareKit entity contents or plist values.
 - Parts of the README are out of date, including platform versions, `ParseRemote` initializers, and delegate method names. Check the source.
 
 ## Relay: reviews and tasks
