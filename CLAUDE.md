@@ -8,7 +8,7 @@ It is MIT licensed, and the README makes no promise of HIPAA compliance.
 
 - **Platforms / deployment targets:** iOS 18, macOS 15, watchOS 11 (`Package.swift`)
 - **Xcode version:** CI uses 26.2, and tests on macOS with 16.3 as the oldest
-- **Swift language mode:** Swift 6 (`swift-tools-version:6.1`), with upcoming features set in `Package.swift`
+- **Swift language mode:** Swift 6 (`swift-tools-version:6.1`). `InferIsolatedConformances` is always on; `ImmutableWeakCaptures` and `NonisolatedNonsendingByDefault` are on only with Swift 6.2+ (`#if swift(>=6.2)` in `Package.swift`), so the Xcode 16.3 CI job builds with different `nonisolated async` semantics. Code must be correct under both.
 - **UI framework:** none in the library; `TestHostAll` is the app that hosts the tests
 - **Persistence:** no database of its own. The app's `OCKStore` holds local data, the default ACL is kept in `UserDefaults`, and remote data is on parse-server
 - **Dependencies:** Swift Package Manager
